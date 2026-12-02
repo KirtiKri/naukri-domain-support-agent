@@ -63,11 +63,41 @@
     {
       "user": "Status of NKR-1001",
       "assistant": "Application NKR-1001 (Product Manager) is currently 'Applied', expected salary INR 1,980,000, created 7 days ago, escalation_score=0.1283 (recommend_escalation=False)."
+    },
+    {
+      "user": "What is the probation period?",
+      "assistant": "Based on Naukri.com policy (08_probation_period_policy.md): During probation, either party may end employment with a shortened 15-day written notice. All newly hired full-time employees undergo a mandatory 6-month probation period from their joining date."
+    },
+    {
+      "user": "Status of NKR-1001",
+      "assistant": "Application NKR-1001 (Product Manager) is currently 'Applied', expected salary INR 1,980,000, created 7 days ago, escalation_score=0.1283 (recommend_escalation=False)."
+    },
+    {
+      "user": "What is the probation period?",
+      "assistant": "Based on Naukri.com policy (08_probation_period_policy.md): During probation, either party may end employment with a shortened 15-day written notice. All newly hired full-time employees undergo a mandatory 6-month probation period from their joining date."
+    },
+    {
+      "user": "Status of NKR-1001",
+      "assistant": "Application NKR-1001 (Product Manager) is currently 'Applied', expected salary INR 1,980,000, created 7 days ago, escalation_score=0.1283 (recommend_escalation=False)."
     }
   ],
   "pytest-api": [
     {
       "user": "Call [PHONE_REDACTED] about notice period",
+      "assistant": "I don't know based on the available Naukri.com HR policy documents."
+    },
+    {
+      "user": "Call [PHONE_REDACTED] about notice period",
+      "assistant": "I don't know based on the available Naukri.com HR policy documents."
+    },
+    {
+      "user": "Call [PHONE_REDACTED] about notice period",
+      "assistant": "I don't know based on the available Naukri.com HR policy documents."
+    }
+  ],
+  "naukri-studio-1": [
+    {
+      "user": "What should I order for lunch?",
       "assistant": "I don't know based on the available Naukri.com HR policy documents."
     }
   ]
