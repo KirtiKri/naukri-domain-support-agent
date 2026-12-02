@@ -1,0 +1,18 @@
+=== TASK 15: SQLite Checkpointing on 5-Node NaukriSupportAgent ===
+1) Starting 5-node agent run (interrupting before 'output_guardrail')...
+   Nodes executed before pause: ['input_guardrail', 'router', 'status_tool']
+   Execution counts at pause:   {'input_guardrail': 1, 'router': 1, 'rag_tool': 0, 'status_tool': 1, 'output_guardrail': 0}
+2) Resuming SAME thread_id from data/checkpoints.sqlite...
+   Nodes executed after resume: ['input_guardrail', 'router', 'status_tool', 'output_guardrail']
+   Execution counts at finish:  {'input_guardrail': 1, 'router': 1, 'rag_tool': 0, 'status_tool': 1, 'output_guardrail': 1}
+   Final validated response:    Application NKR-1005 (Data Analyst) is currently 'Applied', expected salary INR 610,000, created 24 days ago, escalation_score=0.44 (recommend_escalation=False).
+
+=== TASK 16: Exponential Backoff Retries & True Cancellation Timeouts ===
+(a) Exponential backoff retry (max_attempts=4, initial=0.1s, max=1.0s, jitter=0.05s):
+   [Retry] Attempt 1 failed (Simulated transient lookup timeout); backing off 0.132s...
+   [Retry] Attempt 2 failed (Simulated transient lookup timeout); backing off 0.201s...
+   Recovered on attempt 3: NKR-1002 -> Interview Scheduled
+(b) Per-node timeout (0.15s limit on 2.0s simulated slow node):
+   Caught clean per-node timeout in 0.159s (cancelled=True): Node[rag_tool] cancelled cleanly after exceeding 0.15s
+(c) Global graph timeout (0.25s limit on multi-node simulated overrun):
+   Caught clean global timeout in 0.253s (cancelled=True): GlobalGraphRun cancelled cleanly after exceeding 0.25s

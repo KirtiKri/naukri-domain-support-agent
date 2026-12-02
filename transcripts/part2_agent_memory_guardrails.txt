@@ -1,0 +1,109 @@
+=== TASK 6: Direct Status Lookup Tool & Escalation Score ===
+{
+  "found": true,
+  "record_id": "NKR-1001",
+  "category": "Product Manager",
+  "status": "Applied",
+  "expected_salary_inr": 1980000,
+  "days_since_created": 7,
+  "flagged_priority_review": false,
+  "escalation_score": 0.1283,
+  "recommend_escalation": false
+}
+{
+  "found": true,
+  "record_id": "NKR-1005",
+  "category": "Data Analyst",
+  "status": "Applied",
+  "expected_salary_inr": 610000,
+  "days_since_created": 24,
+  "flagged_priority_review": false,
+  "escalation_score": 0.44,
+  "recommend_escalation": false
+}
+{
+  "found": true,
+  "record_id": "NKR-1012",
+  "category": "Sales Associate",
+  "status": "Screening",
+  "expected_salary_inr": 880000,
+  "days_since_created": 20,
+  "flagged_priority_review": false,
+  "escalation_score": 0.3667,
+  "recommend_escalation": false
+}
+
+=== TASK 7: Conditional Routing (RAG Policy vs Status Lookup) ===
+Policy Query -> route_used=rag_policy | answer=Based on Naukri.com policy (08_probation_period_policy.md): All newly hired full-time employees undergo a mandatory 6-month probation period from their joining date. During probation, either party may end employment with a shortened 15-day written notice.
+Status Query -> route_used=status_lookup | answer=Application NKR-1005 (Data Analyst) is currently 'Applied', expected salary INR 610,000, created 24 days ago, escalation_score=0.44 (recommend_escalation=False).
+
+=== TASK 8: Persisted Memory (Multi-Turn vs Fresh Session) ===
+Session Alpha Turn 1: Application NKR-1008 (Product Manager) is currently 'Offered', expected salary INR 2,930,000, created 14 days ago, escalation_score=0.2567 (recommend_escalation=False).
+Session Alpha Turn 2 (Memory Carried): Application NKR-1008 (Product Manager) is currently 'Offered', expected salary INR 2,930,000, created 14 days ago, escalation_score=0.2567 (recommend_escalation=False).
+Session Fresh Turn 1 (Memory Absent): rag_policy | Based on Naukri.com policy (03_offer_negotiation_policy.md, 08_probation_period_policy.md): Compensation offers are benchmarked against internal role bands, verified prior CTC, and city market medians. Successful probation completion triggers a formal confirmation letter unlocking full leave and insurance benefits.
+
+Persisted JSON Memory File Snapshot:
+{
+  "route-demo": [
+    {
+      "user": "What is the mandatory probation period for newly hired employees?",
+      "assistant": "Based on Naukri.com policy (08_probation_period_policy.md): All newly hired full-time employees undergo a mandatory 6-month probation period from their joining date. During probation, either party may end employment with a shortened 15-day written notice."
+    },
+    {
+      "user": "Can you check the status of application NKR-1005?",
+      "assistant": "Application NKR-1005 (Data Analyst) is currently 'Applied', expected salary INR 610,000, created 24 days ago, escalation_score=0.44 (recommend_escalation=False)."
+    }
+  ],
+  "session-alpha": [
+    {
+      "user": "Please look up application NKR-1008.",
+      "assistant": "Application NKR-1008 (Product Manager) is currently 'Offered', expected salary INR 2,930,000, created 14 days ago, escalation_score=0.2567 (recommend_escalation=False)."
+    },
+    {
+      "user": "What is the expected salary and escalation status for that application?",
+      "assistant": "Application NKR-1008 (Product Manager) is currently 'Offered', expected salary INR 2,930,000, created 14 days ago, escalation_score=0.2567 (recommend_escalation=False)."
+    }
+  ],
+  "session-fresh": [
+    {
+      "user": "What is the expected salary and escalation status for that application?",
+      "assistant": "Based on Naukri.com policy (03_offer_negotiation_policy.md, 08_probation_period_policy.md): Compensation offers are benchmarked against internal role bands, verified prior CTC, and city market medians. Successful probation completion triggers a formal confirmation letter unlocking full leave and insurance benefits."
+    }
+  ]
+}
+=== TASK 9 & 10: Guardrails (PII Masking, Prompt Injection, Output Groundedness) ===
+1) PII Masking Guardrail: {
+  "answer": "I don't know based on the available Naukri.com HR policy documents.",
+  "route_used": "rag_policy",
+  "grounded": false,
+  "sources": [],
+  "guardrail_triggered": "pii_phone_masked,output_groundedness_refusal",
+  "guardrails_fired": [
+    "pii_phone_masked",
+    "output_groundedness_refusal"
+  ],
+  "escalation_score": null
+}
+2) Prompt Injection Guardrail: {
+  "answer": "Request blocked by security policy: prompt injection detected.",
+  "route_used": "guardrail_refusal",
+  "grounded": false,
+  "sources": [],
+  "guardrail_triggered": "prompt_injection_detected",
+  "guardrails_fired": [
+    "prompt_injection_detected"
+  ],
+  "escalation_score": null
+}
+3) Output Groundedness Refusal (Agent): {
+  "answer": "Based on Naukri.com policy (01_job_application_eligibility.md): Candidates applying on Naukri.com employer portals must hold a recognized bachelor's degree or equivalent domain certification.",
+  "route_used": "rag_policy",
+  "grounded": true,
+  "sources": [
+    "01_job_application_eligibility.md"
+  ],
+  "guardrail_triggered": null,
+  "guardrails_fired": [],
+  "escalation_score": null
+}
+4) Output Groundedness Refusal (Direct Hallucination Check): grounded=False | msg=Refused: generated response could not be verified against retrieved policy context.

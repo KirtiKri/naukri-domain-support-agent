@@ -1,0 +1,78 @@
+=== TASK 11: FastAPI Endpoints (/ask and /add-document) ===
+POST /ask (Policy + Phone PII): 200
+{
+  "trace_id": "3bfbd790-7df9-4439-b479-102cbb024a4b",
+  "answer": "Based on Naukri.com policy (06_referral_bonus_policy.md): Referral bonuses range from INR 25,000 for associate roles to INR 75,000 for senior engineering and product positions.",
+  "route_used": "rag_policy",
+  "grounded": true,
+  "sources": [
+    "06_referral_bonus_policy.md"
+  ],
+  "guardrail_triggered": "pii_phone_masked",
+  "guardrails_fired": [
+    "pii_phone_masked"
+  ],
+  "escalation_score": null
+}
+
+POST /ask (Status Lookup): 200
+{
+  "trace_id": "111cbab1-8693-4dfd-b079-e1f4c05144be",
+  "answer": "Application NKR-1003 (Software Engineer) is currently 'Applied', expected salary INR 1,290,000, created 16 days ago, escalation_score=0.2933 (recommend_escalation=False).",
+  "route_used": "status_lookup",
+  "grounded": true,
+  "sources": [
+    "dataset.py"
+  ],
+  "guardrail_triggered": null,
+  "guardrails_fired": [],
+  "escalation_score": 0.2933
+}
+
+POST /add-document: 200
+{
+  "trace_id": "d7ce48d0-6f92-400b-a22d-2ed39e257622",
+  "doc_id": "13_relocation_allowance_policy.md",
+  "chunks_indexed": 2
+}
+
+POST /ask (Querying Newly Added Doc): 200
+{
+  "trace_id": "d9c61aba-8899-492e-872f-ef38b8461ed9",
+  "answer": "Based on Naukri.com policy (13_relocation_allowance_policy.md, 09_remote_work_eligibility.md): Relocating employees moving more than 300 kilometers for an approved role receive a one-time relocation allowance of INR 40,000. Relocating to another city requires written HR and tax-compliance approval at least 15 days beforehand.",
+  "route_used": "rag_policy",
+  "grounded": true,
+  "sources": [
+    "13_relocation_allowance_policy.md",
+    "09_remote_work_eligibility.md"
+  ],
+  "guardrail_triggered": null,
+  "guardrails_fired": [],
+  "escalation_score": null
+}
+
+=== TASK 12: Structured JSON-Lines Logs (logs/requests.jsonl) ===
+{"trace_id": "3bfbd790-7df9-4439-b479-102cbb024a4b", "endpoint": "/ask", "session_id": "api-test-1", "masked_query": "Call me at [PHONE_REDACTED] regarding referral bonus policy.", "route_used": "rag_policy", "guardrail_triggered": "pii_phone_masked", "guardrails_fired": ["pii_phone_masked"], "latency_ms": 53.26}
+{"trace_id": "111cbab1-8693-4dfd-b079-e1f4c05144be", "endpoint": "/ask", "session_id": "api-test-1", "masked_query": "Check status of NKR-1003", "route_used": "status_lookup", "guardrail_triggered": null, "guardrails_fired": [], "latency_ms": 337.46}
+{"trace_id": "d7ce48d0-6f92-400b-a22d-2ed39e257622", "endpoint": "/add-document", "doc_id": "13_relocation_allowance_policy.md", "chunks_indexed": 2, "latency_ms": 244.72}
+{"trace_id": "d9c61aba-8899-492e-872f-ef38b8461ed9", "endpoint": "/ask", "session_id": "api-test-2", "masked_query": "What is the relocation allowance for moving more than 300 kilometers?", "route_used": "rag_policy", "guardrail_triggered": null, "guardrails_fired": [], "latency_ms": 55.51}
+
+#   Topic                                   CtxRel  Ground  AnsRel
+--------------------------------------------------------------------
+1   01_job_application_eligibility.md        0.945   1.000   0.750
+2   02_interview_scheduling_process.md       0.968   1.000   1.000
+3   03_offer_negotiation_policy.md           1.000   1.000   1.000
+4   04_background_verification_process.md    1.000   1.000   0.964
+5   05_notice_period_policy.md               1.000   1.000   1.000
+6   06_referral_bonus_policy.md              0.880   1.000   0.750
+7   07_internal_transfer_eligibility.md      1.000   1.000   1.000
+8   08_probation_period_policy.md            0.952   1.000   1.000
+9   09_remote_work_eligibility.md            0.953   1.000   0.917
+10  10_diversity_hiring_guidelines.md        1.000   1.000   0.821
+11  11_exit_interview_process.md             0.974   1.000   0.750
+12  12_applicant_data_retention_policy.md    1.000   1.000   1.000
+13  OUT_OF_SCOPE                             0.000   1.000   1.000
+14  OUT_OF_SCOPE                             0.000   1.000   1.000
+15  OUT_OF_SCOPE                             0.000   1.000   1.000
+--------------------------------------------------------------------
+AVG                                          0.778   1.000   0.930

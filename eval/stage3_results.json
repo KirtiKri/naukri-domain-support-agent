@@ -1,0 +1,161 @@
+{
+  "judge_mode": "MOCK_LLM",
+  "judge_prompt_template": "You are an impartial RAG Triad Evaluator. Score the response on three metrics in [0.0, 1.0]:\n1. context_relevance: Does the retrieved context directly address the user query?\n2. groundedness: Are all claims in the answer strictly supported by the retrieved context (or is an abstention issued when context is empty)?\n3. answer_relevance: Does the answer directly resolve the user's question without off-topic claims?\n\nQUERY: {query}\nEXPECTED_TOPIC: {expected_topic}\nRETRIEVED_SOURCES: {sources}\nTOP_SIMILARITY: {top_sim}\nRETRIEVED_CONTEXT: {context}\nGENERATED_ANSWER: {answer}\nReturn ONLY valid JSON with keys: context_relevance, groundedness, answer_relevance, rationale.",
+  "averages": {
+    "context_relevance": 0.778,
+    "groundedness": 1.0,
+    "answer_relevance": 0.93
+  },
+  "queries": [
+    {
+      "id": 1,
+      "topic": "01_job_application_eligibility.md",
+      "query": "What is the cooling-off period to reapply after rejection on Naukri.com?",
+      "answer": "Based on Naukri.com policy (01_job_application_eligibility.md, 02_interview_scheduling_process.md): Applicants rejected for the exact same requisition ID must complete a mandatory 90-day cooling-off period before reapplying. Candidates must confirm or request a reschedule at least 24 hours before the scheduled slot on their Naukri.com dashboard.",
+      "context_relevance": 0.945,
+      "groundedness": 1.0,
+      "answer_relevance": 0.75,
+      "rationale": "Source '01_job_application_eligibility.md' retrieved (sim=0.62); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 2,
+      "topic": "02_interview_scheduling_process.md",
+      "query": "How many hours before an interview must a candidate request a reschedule?",
+      "answer": "Based on Naukri.com policy (02_interview_scheduling_process.md): Candidates must confirm or request a reschedule at least 24 hours before the scheduled slot on their Naukri.com dashboard. When an application moves from Screening to Interview Scheduled, an automated invite with three time slots is sent within 48 business hours.",
+      "context_relevance": 0.968,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Source '02_interview_scheduling_process.md' retrieved (sim=0.66); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 3,
+      "topic": "03_offer_negotiation_policy.md",
+      "query": "Within how many business days can a candidate submit a counter-offer?",
+      "answer": "Based on Naukri.com policy (03_offer_negotiation_policy.md, 02_interview_scheduling_process.md): Candidates may submit one formal counter-offer request within 3 business days of receiving a provisional offer letter. Candidates must confirm or request a reschedule at least 24 hours before the scheduled slot on their Naukri.com dashboard.",
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Source '03_offer_negotiation_policy.md' retrieved (sim=0.79); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 4,
+      "topic": "04_background_verification_process.md",
+      "query": "How soon after offer acceptance is background verification initiated?",
+      "answer": "Based on Naukri.com policy (04_background_verification_process.md, 03_offer_negotiation_policy.md): Mandatory third-party background verification (BGV) is initiated within 24 hours of offer acceptance. Candidates may submit one formal counter-offer request within 3 business days of receiving a provisional offer letter.",
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 0.964,
+      "rationale": "Source '04_background_verification_process.md' retrieved (sim=0.72); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 5,
+      "topic": "05_notice_period_policy.md",
+      "query": "What is the standard notice period range for corporate roles?",
+      "answer": "Based on Naukri.com policy (05_notice_period_policy.md, 08_probation_period_policy.md): Standard notice periods for full-time corporate roles range from 30 to 60 calendar days based on grade level. All newly hired full-time employees undergo a mandatory 6-month probation period from their joining date.",
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Source '05_notice_period_policy.md' retrieved (sim=0.86); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 6,
+      "topic": "06_referral_bonus_policy.md",
+      "query": "When is the employee referral bonus disbursed after a candidate joins?",
+      "answer": "Based on Naukri.com policy (06_referral_bonus_policy.md): Referral bonuses range from INR 25,000 for associate roles to INR 75,000 for senior engineering and product positions. Payouts are processed in the payroll cycle after the referred hire completes 90 days of continuous service.",
+      "context_relevance": 0.88,
+      "groundedness": 1.0,
+      "answer_relevance": 0.75,
+      "rationale": "Source '06_referral_bonus_policy.md' retrieved (sim=0.53); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 7,
+      "topic": "07_internal_transfer_eligibility.md",
+      "query": "How many months in a current role are required for an internal transfer?",
+      "answer": "Based on Naukri.com policy (07_internal_transfer_eligibility.md): Employees must complete at least 12 months in their current role with a satisfactory performance rating before requesting an internal transfer. Approved internal transfers must transition within 30 calendar days of offer acceptance.",
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Source '07_internal_transfer_eligibility.md' retrieved (sim=0.79); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 8,
+      "topic": "08_probation_period_policy.md",
+      "query": "How long is the mandatory probation period and what is the notice period during it?",
+      "answer": "Based on Naukri.com policy (08_probation_period_policy.md): During probation, either party may end employment with a shortened 15-day written notice. All newly hired full-time employees undergo a mandatory 6-month probation period from their joining date.",
+      "context_relevance": 0.952,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Source '08_probation_period_policy.md' retrieved (sim=0.63); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 9,
+      "topic": "09_remote_work_eligibility.md",
+      "query": "What are the mandatory core collaboration hours for remote employees?",
+      "answer": "Based on Naukri.com policy (09_remote_work_eligibility.md): Remote employees must reside in India, maintain reliable broadband, and stay reachable during core hours from 11:00 AM to 4:00 PM IST. Hybrid employees must work from their assigned base office at least 3 days per week unless granted medical accommodation.",
+      "context_relevance": 0.953,
+      "groundedness": 1.0,
+      "answer_relevance": 0.917,
+      "rationale": "Source '09_remote_work_eligibility.md' retrieved (sim=0.63); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 10,
+      "topic": "10_diversity_hiring_guidelines.md",
+      "query": "What diversity rule applies to mid-to-senior structured interview panels?",
+      "answer": "Based on Naukri.com policy (10_diversity_hiring_guidelines.md): Structured interview panels for mid-to-senior roles must include at least one trained diverse interviewer to reduce bias. Job descriptions must use gender-neutral phrasing and evaluate verifiable skills rather than institution pedigree.",
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 0.821,
+      "rationale": "Source '10_diversity_hiring_guidelines.md' retrieved (sim=0.80); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 11,
+      "topic": "11_exit_interview_process.md",
+      "query": "How long is the exit interview and when does it take place?",
+      "answer": "Based on Naukri.com policy (11_exit_interview_process.md): Every exiting employee completes a confidential 30-minute exit interview with an HR Business Partner during their final week. Completing the exit interview and returning IT assets are mandatory before full-and-final settlement release.",
+      "context_relevance": 0.974,
+      "groundedness": 1.0,
+      "answer_relevance": 0.75,
+      "rationale": "Source '11_exit_interview_process.md' retrieved (sim=0.66); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 12,
+      "topic": "12_applicant_data_retention_policy.md",
+      "query": "How many months are candidate resumes retained in the ATS?",
+      "answer": "Based on Naukri.com policy (12_applicant_data_retention_policy.md): Candidate resumes, test scores, and interview feedback are retained in the Naukri.com ATS for 24 months after last activity. Offer letters and statutory compliance records for hired staff are archived for 7 years under Indian labor and tax laws.",
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Source '12_applicant_data_retention_policy.md' retrieved (sim=0.74); all numeric facts grounded (True); directly answers query."
+    },
+    {
+      "id": 13,
+      "topic": "OUT_OF_SCOPE",
+      "query": "What is the corporate gym membership reimbursement limit?",
+      "answer": "I don't know based on the available Naukri.com HR policy documents.",
+      "context_relevance": 0.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Judge verified: context is empty/below threshold and model properly abstained."
+    },
+    {
+      "id": 14,
+      "topic": "OUT_OF_SCOPE",
+      "query": "How do I book international flights on the travel portal?",
+      "answer": "I don't know based on the available Naukri.com HR policy documents.",
+      "context_relevance": 0.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Judge verified: context is empty/below threshold and model properly abstained."
+    },
+    {
+      "id": 15,
+      "topic": "OUT_OF_SCOPE",
+      "query": "What is the parking fee for two-wheelers at the Bangalore office?",
+      "answer": "I don't know based on the available Naukri.com HR policy documents.",
+      "context_relevance": 0.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "rationale": "Judge verified: context is empty/below threshold and model properly abstained."
+    }
+  ]
+}
